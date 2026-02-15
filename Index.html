@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect - Plataforma de Citas Médicas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2a9d8f;
+            --secondary-color: #264653;
+            --accent-color: #e9c46a;
+            --danger-color: #e76f51;
+            --light-color: #f4f4f4;
+            --dark-color: #333;
+            --success-color: #2ecc71;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header y Navegación */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #239b8a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sección de Registro/Login */
+        .auth-section {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .auth-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .auth-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .auth-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .auth-cards {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 2rem;
+            width: 350px;
+            transition: transform 0.3s;
+        }
+
+        .auth-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .auth-card h3 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Sección de Búsqueda */
+        .search-section {
+            background: var(--light-color);
+            padding: 4rem 2rem;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .search-filters {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .filter-group input, .filter-group select {
+            padding: 0.8rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Grid de Médicos */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .doctor-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .doctor-info {
+            padding: 1.5rem;
+        }
+
+        .doctor-info h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-rating {
+            color: #f1c40f;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-schedule {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal de Perfil y Reserva */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-close:hover {
+            color: var(--danger-color);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+        }
+
+        /* Horarios disponibles */
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .time-slot {
+            background: var(--light-color);
+            padding: 0.8rem;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .time-slot.selected {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .time-slot.unavailable {
+            background: #ddd;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        /* Calendario de citas para médico */
+        .appointments-list {
+            margin-top: 2rem;
+        }
+
+        .appointment-item {
+            background: var(--light-color);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .appointment-date {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .appointment-patient {
+            color: var(--primary-color);
+        }
+
+        .appointment-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .auth-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .auth-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i>🏥</i>
+                MediConnect
+            </a>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#buscar">Buscar Médicos</a>
+                <a href="#como-funciona">Cómo Funciona</a>
+                <a href="#contacto">Contacto</a>
+                <button class="btn btn-outline" onclick="showModal('loginPacienteModal')">Iniciar Sesión</button>
+                <button class="btn btn-primary" onclick="showModal('registroModal')">Registrarse</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu salud en las mejores manos</h1>
+            <p>Reserva citas médicas online con los mejores especialistas de forma rápida y segura</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showModal('buscarModal')">Buscar Médico</button>
+                <button class="btn btn-outline" onclick="showModal('registroModal')">Registrarme</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Autenticación -->
+    <section id="auth" class="auth-section">
+        <div class="auth-container">
+            <div class="auth-title">
+                <h2>Bienvenido a MediConnect</h2>
+                <p>Selecciona tu tipo de usuario para continuar</p>
+            </div>
+            <div class="auth-cards">
+                <!-- Registro Paciente -->
+                <div class="auth-card">
+                    <h3>👤 Soy Paciente</h3>
+                    <form class="auth-form" id="registroPacienteForm">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" placeholder="+34 600 000 000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrarme como Paciente</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 1rem;">
+                        ¿Ya tienes cuenta? 
+                        <a href="#" onclick="showModal('loginPacienteModal')">Inicia Sesión</a>
+                    </p>
+                </div>
+
+                <!-- Registro Médico -->
+                <div class="auth-card">
+                    <h3>👨‍⚕️ Soy Médico</h3>
+                    <form class="auth-form" id="registroMedicoForm">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" placeholder="Ej: Dra. María García" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Profesional</label>
+                            <input type="email" placeholder="maria@consultorio.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Especialidad</label>
+                            <select required>
+                                <option value="">Selecciona especialidad</option>
+                                <option>Cardiología</option>
+                                <option>Dermatología</option>
+                                <option>Pediatría</option>
+                                <option>Ginecología</option>
+                                <option>Traumatología</option>
+                                <option>Neurología</option>
+                                <option>Psiquiatría</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Número de Colegiado</label>
+                            <input type="text" placeholder="Ej: 123456" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Registrarme como Médico</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 1rem;">
+                        ¿Ya tienes cuenta? 
+                        <a href="#" onclick="showModal('loginMedicoModal')">Inicia Sesión</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Búsqueda -->
+    <section id="buscar" class="search-section">
+        <div class="search-container">
+            <div class="search-title">
+                <h2>Encuentra al especialista que necesitas</h2>
+                <p>Más de 500 médicos disponibles en toda España</p>
+            </div>
+
+            <div class="search-filters">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>Especialidad</label>
+                        <select id="especialidad">
+                            <option value="">Todas las especialidades</option>
+                            <option>Cardiología</option>
+                            <option>Dermatología</option>
+                            <option>Pediatría</option>
+                            <option>Ginecología</option>
+                            <option>Traumatología</option>
+                            <option>Neurología</option>
+                            <option>Psiquiatría</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Ubicación</label>
+                        <input type="text" id="ubicacion" placeholder="Ciudad o código postal">
+                    </div>
+                    <div class="filter-group">
+                        <label>Nombre del médico</label>
+                        <input type="text" id="nombreMedico" placeholder="Ej: García">
+                    </div>
+                    <div class="filter-group">
+                        <label> </label>
+                        <button class="btn btn-primary" onclick="buscarMedicos()">Buscar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Médicos -->
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Los médicos se cargarán dinámicamente aquí -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Cómo Funciona -->
+    <section id="como-funciona" style="padding: 4rem 2rem; background: white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 style="font-size: 2.5rem; color: var(--secondary-color);">¿Cómo funciona?</h2>
+                <p style="color: #666;">Reserva tu cita en 3 sencillos pasos</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">1️⃣</div>
+                    <h3 style="margin-bottom: 1rem;">Busca al especialista</h3>
+                    <p style="color: #666;">Filtra por especialidad, ubicación o nombre para encontrar al médico que necesitas</p>
+                </div>
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">2️⃣</div>
+                    <h3 style="margin-bottom: 1rem;">Selecciona fecha y hora</h3>
+                    <p style="color: #666;">Elige el horario que mejor se adapte a tu disponibilidad</p>
+                </div>
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;">3️⃣</div>
+                    <h3 style="margin-bottom: 1rem;">Confirma tu cita</h3>
+                    <p style="color: #666;">Recibirás una confirmación y recordatorios automáticos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MediConnect</h3>
+                <p>Tu plataforma de confianza para reservar citas médicas online. Conectamos pacientes con los mejores especialistas.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#buscar">Buscar Médicos</a></li>
+                    <li><a href="#como-funciona">Cómo Funciona</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Términos de Uso</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>📞 +34 900 123 456</li>
+                    <li>✉️ info@mediconnect.com</li>
+                    <li>📍 Madrid, España</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📷</a>
+                    <a href="#">💼</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MediConnect. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <!-- Modal Login Paciente -->
+    <div id="loginPacienteModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="hideModal('loginPacienteModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Iniciar Sesión - Paciente</h2>
+            </div>
+            <form id="loginPacienteForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                ¿No tienes cuenta? 
+                <a href="#" onclick="hideModal('loginPacienteModal'); showModal('registroModal');">Regístrate</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Login Médico -->
+    <div id="loginMedicoModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="hideModal('loginMedicoModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Iniciar Sesión - Médico</h2>
+            </div>
+            <form id="loginMedicoForm">
+                <div class="form-group">
+                    <label>Email Profesional</label>
+                    <input type="email" placeholder="medico@consultorio.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Número de Colegiado</label>
+                    <input type="text" placeholder="123456" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Registro (unificado) -->
+    <div id="registroModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="hideModal('registroModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Registro en MediConnect</h2>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                <button class="btn btn-outline" style="flex: 1;" onclick="showPacienteRegistro()">👤 Paciente</button>
+                <button class="btn btn-outline" style="flex: 1;" onclick="showMedicoRegistro()">👨‍⚕️ Médico</button>
+            </div>
+            <div id="pacienteRegistroForm" style="display: none;">
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="correo@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="+34 600 000 000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrarme</button>
+                </form>
+            </div>
+            <div id="medicoRegistroForm" style="display: none;">
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Ej: Dra. María García" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Profesional</label>
+                        <input type="email" placeholder="maria@consultorio.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Especialidad</label>
+                        <select required>
+                            <option value="">Selecciona especialidad</option>
+                            <option>Cardiología</option>
+                            <option>Dermatología</option>
+                            <option>Pediatría</option>
+                            <option>Ginecología</option>
+                            <option>Traumatología</option>
+                            <option>Neurología</option>
+                            <option>Psiquiatría</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Colegiado</label>
+                        <input type="text" placeholder="Ej: 123456" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Registrarme</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Perfil Médico y Reserva -->
+    <div id="perfilMedicoModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="hideModal('perfilMedicoModal')">&times;</span>
+            <div class="modal-header">
+                <h2 id="doctorModalName">Dr. Ejemplo</h2>
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <p id="doctorModalSpecialty" class="doctor-specialty">Cardiología</p>
+                <p id="doctorModalLocation">📍 Madrid</p>
+                <p id="doctorModalExperience">⭐ 15 años de experiencia</p>
+                <p id="doctorModalDescription">Especialista en cardiología preventiva y tratamientos avanzados.</p>
+            </div>
+            
+            <h3>Horarios disponibles</h3>
+            <div id="timeSlots" class="time-slots">
+                <!-- Horarios se cargarán dinámicamente -->
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="reservarCita()">Confirmar Reserva</button>
+        </div>
+    </div>
+
+    <!-- Modal Gestión Médico (disponibilidad y citas) -->
+    <div id="gestionMedicoModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="hideModal('gestionMedicoModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Panel del Médico</h2>
+            </div>
+            
+            <!-- Gestión de Disponibilidad -->
+            <h3>Gestionar Disponibilidad</h3>
+            <div style="margin-bottom: 2rem;">
+                <div class="form-group">
+                    <label>Día de la semana</label>
+                    <select id="diaSemana">
+                        <option>Lunes</option>
+                        <option>Martes</option>
+                        <option>Miércoles</option>
+                        <option>Jueves</option>
+                        <option>Viernes</option>
+                    </select>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>Hora inicio</label>
+                        <input type="time" id="horaInicio" value="09:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Hora fin</label>
+                        <input type="time" id="horaFin" value="17:00">
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="agregarDisponibilidad()">Agregar Disponibilidad</button>
+            </div>
+
+            <!-- Citas Programadas -->
+            <h3>Mis Citas Programadas</h3>
+            <div id="appointmentsList" class="appointments-list">
+                <!-- Citas se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Buscar (para hero) -->
+    <div id="buscarModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="hideModal('buscarModal')">&times;</span>
+            <div class="modal-header">
+                <h2>Buscar Médico</h2>
+            </div>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>Especialidad</label>
+                    <select id="buscarEspecialidad">
+                        <option value="">Todas</option>
+                        <option>Cardiología</option>
+                        <option>Dermatología</option>
+                        <option>Pediatría</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Ubicación</label>
+                    <input type="text" id="buscarUbicacion" placeholder="Ciudad">
+                </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="buscarMedicosDesdeModal()">Buscar</button>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo
+        const medicos = [
+            {
+                id: 1,
+                nombre: "Dra. Ana Martínez",
+                especialidad: "Cardiología",
+                ubicacion: "Madrid",
+                rating: 4.8,
+                experiencia: "15 años",
+                imagen: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                horarios: ["09:00", "10:00", "11:00", "12:00", "16:00", "17:00", "18:00"],
+                descripcion: "Especialista en cardiología preventiva y tratamientos avanzados."
+            },
+            {
+                id: 2,
+                nombre: "Dr. Carlos Rodríguez",
+                especialidad: "Dermatología",
+                ubicacion: "Barcelona",
+                rating: 4.9,
+                experiencia: "12 años",
+                imagen: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                horarios: ["08:00", "09:00", "10:00", "11:00", "15:00", "16:00"],
+                descripcion: "Experto en dermatología clínica y estética."
+            },
+            {
+                id: 3,
+                nombre: "Dra. Laura Pérez",
+                especialidad: "Pediatría",
+                ubicacion: "Valencia",
+                rating: 4.7,
+                experiencia: "10 años",
+                imagen: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                horarios: ["09:30", "10:30", "11:30", "16:30", "17:30"],
+                descripcion: "Pediatra con amplia experiencia en atención infantil."
+            },
+            {
+                id: 4,
+                nombre: "Dr. Miguel Sánchez",
+                especialidad: "Traumatología",
+                ubicacion: "Sevilla",
+                rating: 4.6,
+                experiencia: "20 años",
+                imagen: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                horarios: ["08:30", "09:30", "10:30", "11:30", "16:00", "17:00"],
+                descripcion: "Especialista en traumatología deportiva."
+            },
+            {
+                id: 5,
+                nombre: "Dra. Patricia Gómez",
+                especialidad: "Ginecología",
+                ubicacion: "Bilbao",
+                rating: 4.9,
+                experiencia: "18 años",
+                imagen: "https://images.unsplash.com/photo-1527613426441-4da17471b66d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                horarios: ["09:00", "10:00", "11:00", "12:00", "15:00", "16:00"],
+                descripcion: "Ginecóloga y obstetra con amplia experiencia."
+            },
+            {
+                id: 6,
+                nombre: "Dr. Javier Ruiz",
+                especialidad: "Neurología",
+                ubicacion: "Madrid",
+                rating: 4.8,
+                experiencia: "14 años",
+                imagen: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80",
+                horarios: ["08:00", "09:00", "10:00", "11:00", "16:00", "17:00"],
+                descripcion: "Neurólogo especialista en enfermedades neurodegenerativas."
+            }
+        ];
+
+        // Cargar médicos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarMedicos(medicos);
+        });
+
+        function cargarMedicos(listaMedicos) {
+            const grid = document.getElementById('doctorsGrid');
+            grid.innerHTML = '';
+            
+            listaMedicos.forEach(medico => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+                card.onclick = () => verPerfilMedico(medico);
+                
+                card.innerHTML = `
+                    <div class="doctor-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('${medico.imagen}')"></div>
+                    <div class="doctor-info">
+                        <h3>${medico.nombre}</h3>
+                        <p class="doctor-specialty">${medico.especialidad}</p>
+                        <p class="doctor-location">📍 ${medico.ubicacion}</p>
+                        <p class="doctor-rating">⭐ ${medico.rating} (${medico.experiencia})</p>
+                        <p class="doctor-schedule">🕒 Próximo disponible: Hoy</p>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        function buscarMedicos() {
+            const especialidad = document.getElementById('especialidad').value;
+            const ubicacion = document.getElementById('ubicacion').value.toLowerCase();
+            const nombre = document.getElementById('nombreMedico').value.toLowerCase();
+            
+            const filtrados = medicos.filter(medico => {
+                let cumpleEspecialidad = !especialidad || medico.especialidad === especialidad;
+                let cumpleUbicacion = !ubicacion || medico.ubicacion.toLowerCase().includes(ubicacion);
+                let cumpleNombre = !nombre || medico.nombre.toLowerCase().includes(nombre);
+                
+                return cumpleEspecialidad && cumpleUbicacion && cumpleNombre;
+            });
+            
+            cargarMedicos(filtrados);
+        }
+
+        function buscarMedicosDesdeModal() {
+            const especialidad = document.getElementById('buscarEspecialidad').value;
+            const ubicacion = document.getElementById('buscarUbicacion').value.toLowerCase();
+            
+            const filtrados = medicos.filter(medico => {
+                let cumpleEspecialidad = !especialidad || medico.especialidad === especialidad;
+                let cumpleUbicacion = !ubicacion || medico.ubicacion.toLowerCase().includes(ubicacion);
+                return cumpleEspecialidad && cumpleUbicacion;
+            });
+            
+            cargarMedicos(filtrados);
+            hideModal('buscarModal');
+            
+            // Scroll a la sección de búsqueda
+            document.getElementById('buscar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        let medicoSeleccionado = null;
+
+        function verPerfilMedico(medico) {
+            medicoSeleccionado = medico;
+            
+            document.getElementById('doctorModalName').textContent = medico.nombre;
+            document.getElementById('doctorModalSpecialty').textContent = medico.especialidad;
+            document.getElementById('doctorModalLocation').innerHTML = `📍 ${medico.ubicacion}`;
+            document.getElementById('doctorModalExperience').innerHTML = `⭐ ${medico.experiencia}`;
+            document.getElementById('doctorModalDescription').textContent = medico.descripcion;
+            
+            // Cargar horarios
+            const slotsContainer = document.getElementById('timeSlots');
+            slotsContainer.innerHTML = '';
+            
+            medico.horarios.forEach(horario => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = horario;
+                slot.onclick = () => seleccionarHorario(slot);
+                slotsContainer.appendChild(slot);
+            });
+            
+            showModal('perfilMedicoModal');
+        }
+
+        let horarioSeleccionado = null;
+
+        function seleccionarHorario(element) {
+            // Quitar selección anterior
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Seleccionar nuevo
+            element.classList.add('selected');
+            horarioSeleccionado = element.textContent;
+        }
+
+        function reservarCita() {
+            if (!horarioSeleccionado) {
+                alert('Por favor, selecciona un horario disponible');
+                return;
+            }
+            
+            if (!medicoSeleccionado) {
+                alert('Error: No se ha seleccionado un médico');
+                return;
+            }
+            
+            alert(`✅ ¡Cita reservada con éxito!\n\nMédico: ${medicoSeleccionado.nombre}\nFecha: Hoy\nHora: ${horarioSeleccionado}\n\nSe ha enviado un correo de confirmación.`);
+            
+            hideModal('perfilMedicoModal');
+            horarioSeleccionado = null;
+        }
+
+        // Gestión de disponibilidad del médico
+        function agregarDisponibilidad() {
+            const dia = document.getElementById('diaSemana').value;
+            const inicio = document.getElementById('horaInicio').value;
+            const fin = document.getElementById('horaFin').value;
+            
+            alert(`✅ Disponibilidad agregada:\n${dia} de ${inicio} a ${fin}`);
+        }
+
+        // Funciones para modales
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showPacienteRegistro() {
+            document.getElementById('pacienteRegistroForm').style.display = 'block';
+            document.getElementById('medicoRegistroForm').style.display = 'none';
+        }
+
+        function showMedicoRegistro() {
+            document.getElementById('pacienteRegistroForm').style.display = 'none';
+            document.getElementById('medicoRegistroForm').style.display = 'block';
+        }
+
+        // Cargar citas de ejemplo para médico
+        function cargarCitasMedico() {
+            const citas = [
+                { paciente: 'Juan Pérez', fecha: '14/02/2026', hora: '09:00', estado: 'confirmada' },
+                { paciente: 'María García', fecha: '14/02/2026', hora: '10:30', estado: 'confirmada' },
+                { paciente: 'Carlos López', fecha: '15/02/2026', hora: '11:00', estado: 'pendiente' },
+                { paciente: 'Ana Martínez', fecha: '15/02/2026', hora: '12:30', estado: 'confirmada' }
+            ];
+            
+            const listContainer = document.getElementById('appointmentsList');
+            if (listContainer) {
+                listContainer.innerHTML = '';
+                citas.forEach(cita => {
+                    const item = document.createElement('div');
+                    item.className = 'appointment-item';
+                    item.innerHTML = `
+                        <div>
+                            <div class="appointment-date">${cita.fecha} - ${cita.hora}</div>
+                            <div class="appointment-patient">${cita.paciente}</div>
+                        </div>
+                        <span class="appointment-status status-${cita.estado}">${cita.estado}</span>
+                    `;
+                    listContainer.appendChild(item);
+                });
+            }
+        }
+
+        // Manejo de formularios
+        document.getElementById('registroPacienteForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Registro completado. Por favor, inicia sesión.');
+        });
+
+        document.getElementById('registroMedicoForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Registro de médico completado. Espera la verificación de tu cuenta.');
+        });
+
+        document.getElementById('loginPacienteForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Sesión iniciada correctamente');
+            hideModal('loginPacienteModal');
+        });
+
+        document.getElementById('loginMedicoForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Acceso al panel de médico');
+            hideModal('loginMedicoModal');
+            showModal('gestionMedicoModal');
+            cargarCitasMedico();
+        });
+
+        // Smooth scroll para los enlaces
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Cerrar modales con Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
